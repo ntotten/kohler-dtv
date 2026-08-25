@@ -175,7 +175,7 @@ Behavior not fully characterized.
 
 The settings UI polls this periodically as a heartbeat.
 
-> ⚠️ **Caution:** despite the name, this can *trigger* the steam
+> ⚠️ **Caution:** despite the name, this can _trigger_ the steam
 > power-clean cycle, not merely report it. Avoid on systems with steam.
 
 ---
@@ -203,7 +203,7 @@ data_table_default.txt            size 10221 bytes
 \backup
 ```
 
-**Note:** there is no corresponding *download* CGI, and the web server's
+**Note:** there is no corresponding _download_ CGI, and the web server's
 document root is a read-only filesystem compiled into the firmware — it
 cannot reach `a:\`. This endpoint enumerates filenames only. Extraction
 requires hardware access; see
@@ -258,12 +258,12 @@ must stay in sync across updates. See the mirrored `settings.js`
 
 Direct datatable access. **Omitting `value` reads; providing it writes.**
 
-| Parameter | Description |
-|---|---|
-| `type` | `0` byte, `1` word, `2` color, `3` string |
-| `page` | `'s'`/`'S'` stationary, `'g'`/`'G'` ghost, or page number 0–29 |
-| `index` | variable index within the page |
-| `value` | value to write (max 25 chars for strings) — omit to read |
+| Parameter | Description                                                    |
+| --------- | -------------------------------------------------------------- |
+| `type`    | `0` byte, `1` word, `2` color, `3` string                      |
+| `page`    | `'s'`/`'S'` stationary, `'g'`/`'G'` ghost, or page number 0–29 |
+| `index`   | variable index within the page                                 |
+| `value`   | value to write (max 25 chars for strings) — omit to read       |
 
 Responds `:)` on success, `:(` on invalid page. ⚠️ Rated dangerous
 upstream as a write; reads are low risk.
@@ -322,21 +322,21 @@ status). Read-only.
 any of them turns water, lights, audio, or steam on or off in real
 time. They take no confirmation and execute on plain GET.
 
-| Endpoint | Effect |
-|---|---|
-| `GET /quick_shower.cgi` | Start a shower with the **complete desired state** (start, change outlets, and change temperature in one call) |
-| `GET /start_user.cgi` | Begin a user's saved shower preset (`?user=N`) |
-| `GET /stop_user.cgi` | Stop the active user shower preset |
-| `GET /stop_shower.cgi` | Stop the shower |
-| `GET /light_on.cgi` | Turn on shower lighting (`module`, `intensity`) |
-| `GET /light_off.cgi` | Turn off shower lighting |
-| `GET /music_on.cgi` | Turn on shower audio (`volume`) |
-| `GET /music_off.cgi` | Turn off shower audio |
-| `GET /steam_on.cgi` | Activate steam generator (`temp`, `time`) |
-| `GET /steam_off.cgi` | Deactivate steam generator |
-| `GET /rain_on.cgi` | Activate rain panel (`mode=1&color=…` solid, `mode=2&effect=…`) |
-| `GET /rain_off.cgi` | Deactivate rain panel |
-| `GET /massage_toggle.cgi` | Toggle massage mode |
+| Endpoint                  | Effect                                                                                                         |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `GET /quick_shower.cgi`   | Start a shower with the **complete desired state** (start, change outlets, and change temperature in one call) |
+| `GET /start_user.cgi`     | Begin a user's saved shower preset (`?user=N`)                                                                 |
+| `GET /stop_user.cgi`      | Stop the active user shower preset                                                                             |
+| `GET /stop_shower.cgi`    | Stop the shower                                                                                                |
+| `GET /light_on.cgi`       | Turn on shower lighting (`module`, `intensity`)                                                                |
+| `GET /light_off.cgi`      | Turn off shower lighting                                                                                       |
+| `GET /music_on.cgi`       | Turn on shower audio (`volume`)                                                                                |
+| `GET /music_off.cgi`      | Turn off shower audio                                                                                          |
+| `GET /steam_on.cgi`       | Activate steam generator (`temp`, `time`)                                                                      |
+| `GET /steam_off.cgi`      | Deactivate steam generator                                                                                     |
+| `GET /rain_on.cgi`        | Activate rain panel (`mode=1&color=…` solid, `mode=2&effect=…`)                                                |
+| `GET /rain_off.cgi`       | Deactivate rain panel                                                                                          |
+| `GET /massage_toggle.cgi` | Toggle massage mode                                                                                            |
 
 `quick_shower.cgi` details: `valve_num` is 1 or 2; each valve takes
 `valveN_outlet` (selected positions concatenated, e.g. `"134"`; empty =
@@ -547,14 +547,15 @@ system/feature/state-change commands, not a file or memory interface.
 
 Endpoints have varying levels of evidence behind them:
 
-| Confidence | Endpoints | Source |
-|---|---|---|
-| **Tested directly** | `/files.cgi`, `/files_available.cgi`, `/ftp_status.cgi`, `/cerror_logs.cgi`, `/kerror_logs.cgi`, `/check_updates.cgi`, `/system_info.cgi`, `/powerclean_check.cgi`, `/values.cgi` | Direct GET, observed response |
-| **JS source confirmed** | `/save_variable.cgi`, `/reset_default.cgi`, `/reset_factory.cgi`, `/reset_users.cgi`, `/reset_cfault.cgi`, `/reset_kfault.cgi`, `/languages.cgi`, etc. | `$.ajax` calls in the device's own `js/settings.js` and `js/service.js` (mirrored upstream — see [../reference/links.md](../reference/links.md)) |
-| **Community RE only** | All hardware control endpoints, BT endpoints, `unpack_bin.cgi`, `update_change.cgi`, `rpc.cgi` | timelery/Kohler-DTV-Plus |
-| **Inferred** | `/api/v1/device/status` | timelery's notes mention but path may differ |
+| Confidence              | Endpoints                                                                                                                                                                         | Source                                                                                                                                           |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Tested directly**     | `/files.cgi`, `/files_available.cgi`, `/ftp_status.cgi`, `/cerror_logs.cgi`, `/kerror_logs.cgi`, `/check_updates.cgi`, `/system_info.cgi`, `/powerclean_check.cgi`, `/values.cgi` | Direct GET, observed response                                                                                                                    |
+| **JS source confirmed** | `/save_variable.cgi`, `/reset_default.cgi`, `/reset_factory.cgi`, `/reset_users.cgi`, `/reset_cfault.cgi`, `/reset_kfault.cgi`, `/languages.cgi`, etc.                            | `$.ajax` calls in the device's own `js/settings.js` and `js/service.js` (mirrored upstream — see [../reference/links.md](../reference/links.md)) |
+| **Community RE only**   | All hardware control endpoints, BT endpoints, `unpack_bin.cgi`, `update_change.cgi`, `rpc.cgi`                                                                                    | timelery/Kohler-DTV-Plus                                                                                                                         |
+| **Inferred**            | `/api/v1/device/status`                                                                                                                                                           | timelery's notes mention but path may differ                                                                                                     |
 
 Where a parameter is documented, the source is one of:
+
 - Direct testing (parameters that worked)
 - `$.ajax` `data: {...}` blocks in the device's own JS
 - Conventional naming for similar consumer IoT devices

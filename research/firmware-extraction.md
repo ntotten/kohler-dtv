@@ -15,7 +15,7 @@ yet executed. Contributions welcome.
 S-records, ~2 MB of binary, all records targeting RAM ≥ `0x40500000`. It is
 the **complete runtime image**: MQX kernel, RTCS, filesystem drivers, all
 application tasks and CGI handlers, and the web UI's static content (the HTTP
-document root is compiled in as TFS). It does *not* include the bootloader
+document root is compiled in as TFS). It does _not_ include the bootloader
 (internal flash / NAND blocks 0–499), the config/calibration/keys region
 (~block 50), the UI images (sibling files), or valve firmware (on the
 valves). Full breakdown:
@@ -67,17 +67,17 @@ enumerated from firmware strings upstream; blind name-guessing for a hidden
 
 ## Ruled out, with reasons
 
-| Idea | Why it fails |
-| --- | --- |
-| Static GET / traversal of `a:\images\*.S19` | Above — proven impossible in source and observed empirically |
-| FTP / telnet services | Ports closed; no such tasks in the firmware task list |
-| Public copies of the firmware | Update server NXDOMAIN; nothing in the Wayback Machine, git histories, or code search |
-| Hidden file-read CGI | The endpoint list comes from firmware-string analysis upstream; near-complete |
-| `edit_dt.cgi` out-of-bounds datatable reads | Plausible primitive, but ~1 byte/request at safe pacing is useless for a 4.7 MB image; crash-prone |
-| Long-URI heap non-termination (`strncpy(path, cp, max_uri)`, `httpd.c`) | Real bug class, but each failed attempt likely costs a task exception — a power cycle per datapoint |
-| Serving crafted firmware via the update flow | It's an *install* path, not extraction — and risks replacing the only working copy |
-| `unpack_bin.cgi` archive traversal | SafeFAT is FAT: no symlinks; write-only primitive |
-| CVE-2021-22680 (BadAlloc, MQX `mem_alloc`) | Needs an attacker-sized allocation; none exists in the reviewed network-edge code (session buffers are fixed-size; the FTP client's response reader is bounded). A trigger could hide in Kohler's own CGI handlers, which are unreviewable without the binary — circular. Held in reserve, never a first move. |
+| Idea                                                                    | Why it fails                                                                                                                                                                                                                                                                                                   |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Static GET / traversal of `a:\images\*.S19`                             | Above — proven impossible in source and observed empirically                                                                                                                                                                                                                                                   |
+| FTP / telnet services                                                   | Ports closed; no such tasks in the firmware task list                                                                                                                                                                                                                                                          |
+| Public copies of the firmware                                           | Update server NXDOMAIN; nothing in the Wayback Machine, git histories, or code search                                                                                                                                                                                                                          |
+| Hidden file-read CGI                                                    | The endpoint list comes from firmware-string analysis upstream; near-complete                                                                                                                                                                                                                                  |
+| `edit_dt.cgi` out-of-bounds datatable reads                             | Plausible primitive, but ~1 byte/request at safe pacing is useless for a 4.7 MB image; crash-prone                                                                                                                                                                                                             |
+| Long-URI heap non-termination (`strncpy(path, cp, max_uri)`, `httpd.c`) | Real bug class, but each failed attempt likely costs a task exception — a power cycle per datapoint                                                                                                                                                                                                            |
+| Serving crafted firmware via the update flow                            | It's an _install_ path, not extraction — and risks replacing the only working copy                                                                                                                                                                                                                             |
+| `unpack_bin.cgi` archive traversal                                      | SafeFAT is FAT: no symlinks; write-only primitive                                                                                                                                                                                                                                                              |
+| CVE-2021-22680 (BadAlloc, MQX `mem_alloc`)                              | Needs an attacker-sized allocation; none exists in the reviewed network-edge code (session buffers are fixed-size; the FTP client's response reader is bounded). A trigger could hide in Kohler's own CGI handlers, which are unreviewable without the binary — circular. Held in reserve, never a first move. |
 
 ## The paths that remain
 
@@ -93,7 +93,7 @@ Ranked by (probability × yield) ÷ risk:
 2. **ColdFire BDM — J201.** The unpopulated 2×13 footprint on the right side
    matches Freescale's standard 26-pin ColdFire BDM header. With a P&E Micro
    Multilink/Cyclone (or a TBLCF DIY build): halt the CPU, then dump
-   (a) the 16 MB external SRAM containing the *running* application,
+   (a) the 16 MB external SRAM containing the _running_ application,
    (b) the 256 KB internal flash = **bootloader + TFS recovery app**,
    (c) NAND contents via the CPU's NAND controller. Guaranteed and
    non-destructive. Photograph your board against the public reference photo
@@ -128,7 +128,7 @@ Ranked by (probability × yield) ÷ risk:
 ## Related
 
 - [../SECURITY-REPORT.md](../SECURITY-REPORT.md) — the security framing,
-  including what was verified *not* to work.
+  including what was verified _not_ to work.
 - [../docs/controller-hardware.md](../docs/controller-hardware.md) — board
   detail, debug footprints, LED codes.
 - Upstream NAND-recovery and boot-process guides — linked from

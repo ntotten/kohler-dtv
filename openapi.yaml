@@ -71,7 +71,6 @@ tags:
     description: Endpoints whose behavior is not documented or characterized
 
 paths:
-
   ##############################################################################
   # System
   ##############################################################################
@@ -83,7 +82,7 @@ paths:
       description: Returns the controller's serial number as plain text.
       x-tested: false
       responses:
-        '200':
+        "200":
           description: Serial number string
           content:
             text/plain:
@@ -98,7 +97,7 @@ paths:
       description: Returns the controller's MAC address.
       x-tested: false
       responses:
-        '200':
+        "200":
           description: MAC address as plain text
           content:
             text/plain:
@@ -113,7 +112,7 @@ paths:
       description: Returns a JSON document of system metadata.
       x-tested: partial
       responses:
-        '200':
+        "200":
           description: System info object
           content:
             application/json:
@@ -133,7 +132,7 @@ paths:
         polls this periodically as part of its live state refresh.
       x-tested: false
       responses:
-        '200':
+        "200":
           description: Values object (schema not characterized)
           content:
             application/json:
@@ -150,7 +149,7 @@ paths:
         field indicating the actual landing page (typically settings.html).
       x-tested: false
       responses:
-        '200':
+        "200":
           description: Object with redirect target
           content:
             application/json:
@@ -168,7 +167,7 @@ paths:
       description: Returns the list of UI languages supported by the controller.
       x-tested: false
       responses:
-        '200':
+        "200":
           description: Language list
           content:
             application/json:
@@ -185,7 +184,7 @@ paths:
         about which UI display module is currently bound.
       x-tested: false
       responses:
-        '200':
+        "200":
           description: Identification data
           content:
             application/octet-stream:
@@ -200,7 +199,7 @@ paths:
         cycle state. Read-only; does NOT trigger a clean cycle.
       x-tested: true
       responses:
-        '200':
+        "200":
           description: Power clean status
           content:
             application/json:
@@ -222,7 +221,7 @@ paths:
         No download CGI is exposed — this endpoint enumerates names only.
       x-tested: true
       responses:
-        '200':
+        "200":
           description: |
             Plain-text directory listing in MQX MFS format.
             Backslashes denote subdirectories.
@@ -254,12 +253,12 @@ paths:
         module, and optional ColdFire / language / prompt modules).
       x-tested: true
       responses:
-        '200':
+        "200":
           description: Installed firmware metadata
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FilesAvailable'
+                $ref: "#/components/schemas/FilesAvailable"
 
   ##############################################################################
   # Configuration
@@ -286,7 +285,7 @@ paths:
           schema: { type: string }
           description: New value (string-encoded; type depends on index)
       responses:
-        '200':
+        "200":
           description: Plain-text status
           content:
             text/plain: { schema: { type: string } }
@@ -300,7 +299,7 @@ paths:
         contents but the exact format is not characterized.
       x-tested: false
       responses:
-        '200':
+        "200":
           description: Data table contents
           content:
             text/plain: { schema: { type: string } }
@@ -316,7 +315,7 @@ paths:
       x-tested: false
       x-destructive: false
       responses:
-        '200':
+        "200":
           description: Save result
           content:
             text/plain: { schema: { type: string } }
@@ -328,7 +327,7 @@ paths:
       description: Persists UI-related settings.
       x-tested: false
       responses:
-        '200':
+        "200":
           description: Save result
           content:
             text/plain: { schema: { type: string } }
@@ -342,7 +341,7 @@ paths:
         Reset to Default operation. ⚠️ This OVERWRITES the saved default.
       x-tested: false
       responses:
-        '200':
+        "200":
           description: Save result
 
   /edit_dt.cgi:
@@ -353,7 +352,7 @@ paths:
         Modifies entries in the data table. Parameters not characterized.
       x-tested: false
       responses:
-        '200':
+        "200":
           description: Edit result
 
   /clear_dt.cgi:
@@ -364,7 +363,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200':
+        "200":
           description: Clear result
 
   /set_device.cgi:
@@ -375,7 +374,7 @@ paths:
         Top-level device configuration setter. Parameters not characterized.
       x-tested: false
       responses:
-        '200':
+        "200":
           description: Set result
 
   /swapvalves.cgi:
@@ -387,7 +386,7 @@ paths:
         as the "Valve 1 / Valve 2 order" controls in the service page.
       x-tested: false
       responses:
-        '200':
+        "200":
           description: Swap result
 
   /change_user.cgi:
@@ -397,7 +396,7 @@ paths:
       description: Switches or modifies a user profile. Not characterized.
       x-tested: false
       responses:
-        '200':
+        "200":
           description: Change result
 
   /hiding.cgi:
@@ -409,7 +408,7 @@ paths:
         are visible in the consumer-facing UI.
       x-tested: false
       responses:
-        '200':
+        "200":
           description: Hiding state
           content: { application/json: { schema: { type: object, additionalProperties: true } } }
 
@@ -421,7 +420,7 @@ paths:
         Likely related to a simulator/test mode. Behavior not characterized.
       x-tested: false
       responses:
-        '200':
+        "200":
           description: Simulated values
 
   ##############################################################################
@@ -436,7 +435,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /start_user.cgi:
     get:
@@ -446,7 +445,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /stop_user.cgi:
     get:
@@ -455,7 +454,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /stop_shower.cgi:
     get:
@@ -464,7 +463,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /light_on.cgi:
     get:
@@ -473,7 +472,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /light_off.cgi:
     get:
@@ -481,7 +480,7 @@ paths:
       summary: Turn off shower lighting
       x-tested: false
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /music_on.cgi:
     get:
@@ -490,7 +489,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /music_off.cgi:
     get:
@@ -498,7 +497,7 @@ paths:
       summary: Turn off shower audio
       x-tested: false
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /steam_on.cgi:
     get:
@@ -508,7 +507,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /steam_off.cgi:
     get:
@@ -516,7 +515,7 @@ paths:
       summary: Deactivate steam generator
       x-tested: false
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /rain_on.cgi:
     get:
@@ -525,7 +524,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /rain_off.cgi:
     get:
@@ -533,7 +532,7 @@ paths:
       summary: Deactivate rain shower head
       x-tested: false
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /massage_toggle.cgi:
     get:
@@ -542,7 +541,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   ##############################################################################
   # Updates
@@ -564,7 +563,7 @@ paths:
         connection silently fails.
       x-tested: true
       responses:
-        '200':
+        "200":
           description: Update check kicked off (does not wait for completion)
           content: { application/json: { schema: { type: object, additionalProperties: true } } }
 
@@ -578,7 +577,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /ftp_status.cgi:
     get:
@@ -590,12 +589,12 @@ paths:
         in-progress download counters.
       x-tested: true
       responses:
-        '200':
+        "200":
           description: FTP status object
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/FtpStatus'
+                $ref: "#/components/schemas/FtpStatus"
 
   /fileupload.cgi:
     post:
@@ -619,7 +618,7 @@ paths:
                   type: string
                   format: binary
       responses:
-        '200': { description: Upload result }
+        "200": { description: Upload result }
 
   /unpack_bin.cgi:
     post:
@@ -632,7 +631,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Unpack result }
+        "200": { description: Unpack result }
 
   ##############################################################################
   # Error logs
@@ -647,7 +646,7 @@ paths:
         `[HH:MM.SS am/pm DD/MM/YYYY] CODE: SOURCE [DESCRIPTION]`.
       x-tested: true
       responses:
-        '200':
+        "200":
           description: Plain-text error log
           content:
             text/plain:
@@ -665,7 +664,7 @@ paths:
         bridge is installed.
       x-tested: true
       responses:
-        '200':
+        "200":
           description: Plain-text Konnect error log
           content: { text/plain: { schema: { type: string } } }
 
@@ -677,7 +676,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /reset_kfault.cgi:
     get:
@@ -686,7 +685,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /reset_fault.cgi:
     get:
@@ -698,7 +697,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   ##############################################################################
   # Reset / recovery — ⚠️ DESTRUCTIVE
@@ -715,7 +714,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Reset result }
+        "200": { description: Reset result }
 
   /reset_default.cgi:
     get:
@@ -728,7 +727,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Reset result }
+        "200": { description: Reset result }
 
   /reset_users.cgi:
     get:
@@ -739,7 +738,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Reset result }
+        "200": { description: Reset result }
 
   /reset_user.cgi:
     get:
@@ -748,7 +747,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Reset result }
+        "200": { description: Reset result }
 
   /forget_devices.cgi:
     get:
@@ -759,7 +758,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   ##############################################################################
   # Bluetooth
@@ -772,7 +771,7 @@ paths:
       description: Read or set the Bluetooth pairing key. Not characterized.
       x-tested: false
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /BTPin.cgi:
     get:
@@ -780,7 +779,7 @@ paths:
       summary: Bluetooth PIN
       x-tested: false
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   /bt_disconnect.cgi:
     get:
@@ -790,7 +789,7 @@ paths:
       x-tested: false
       x-destructive: true
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
   ##############################################################################
   # REST API (newer surface, partial)
@@ -805,7 +804,7 @@ paths:
         timelery's RE notes but not extensively characterized.
       x-tested: false
       responses:
-        '200':
+        "200":
           description: Device status JSON
           content: { application/json: { schema: { type: object, additionalProperties: true } } }
 
@@ -823,11 +822,10 @@ paths:
         without understanding the protocol.
       x-tested: false
       responses:
-        '200': { description: Result }
+        "200": { description: Result }
 
 components:
   schemas:
-
     FilesAvailable:
       type: object
       description: |

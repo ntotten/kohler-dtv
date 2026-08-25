@@ -1,16 +1,16 @@
 # Research directory
 
-Original investigation notes. These documents describe *how* we know what we
+Original investigation notes. These documents describe _how_ we know what we
 know — methods, evidence, dead ends, and open questions — as opposed to the
 `docs/` directory, which states what we know.
 
 ## Contents
 
-| Document | Subject |
-| --- | --- |
+| Document                                         | Subject                                                                                                       |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
 | [firmware-extraction.md](firmware-extraction.md) | Getting the controller's software off the device: what's confirmed, what's ruled out, and the remaining paths |
-| [fcc-filings.md](fcc-filings.md) | The product family's public FCC exhibits and what they reveal |
-| [patents.md](patents.md) | The DTV+ system patent as architecture documentation |
+| [fcc-filings.md](fcc-filings.md)                 | The product family's public FCC exhibits and what they reveal                                                 |
+| [patents.md](patents.md)                         | The DTV+ system patent as architecture documentation                                                          |
 
 ## Method note
 

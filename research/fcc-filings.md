@@ -11,12 +11,12 @@ photos, manuals) are linked from each page.
 
 ## The filings that matter
 
-| FCC ID | Device | Filed | What it shows |
-| --- | --- | --- | --- |
-| [N82-KOHLER010](https://fccid.io/N82-KOHLER010) | **DTV+ Amplifier** (K-99696) | 2014 | Bluetooth amp/power board. Same product generation as the controller; mostly analog/audio design. |
-| [N82-KOHLER021](https://fccid.io/N82-KOHLER021) / [-022](https://fccid.io/N82-KOHLER022) | **UART / RS485 Cloud Module** | 2017 | Kohler's first cloud bridge boards — Wi-Fi module + serial to the product. |
-| [N82-KOHLER032](https://fccid.io/N82-KOHLER032) / [-033](https://fccid.io/N82-KOHLER033) | **UART / RS485 Cloud Module** (rev) | 2019 | The 2019 revision: a Chinese Wi-Fi module (SRRC-ID'd, MXCHIP-class) + serial flash + RS-485 connector; a through-hole debug header row is visible. |
-| [N82-KOHLER029](https://fccid.io/N82-KOHLER029) | **DTV Konnect Module** (K-97999) | 2019 | The DTV+ cloud bridge. See below. |
+| FCC ID                                                                                   | Device                              | Filed | What it shows                                                                                                                                      |
+| ---------------------------------------------------------------------------------------- | ----------------------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [N82-KOHLER010](https://fccid.io/N82-KOHLER010)                                          | **DTV+ Amplifier** (K-99696)        | 2014  | Bluetooth amp/power board. Same product generation as the controller; mostly analog/audio design.                                                  |
+| [N82-KOHLER021](https://fccid.io/N82-KOHLER021) / [-022](https://fccid.io/N82-KOHLER022) | **UART / RS485 Cloud Module**       | 2017  | Kohler's first cloud bridge boards — Wi-Fi module + serial to the product.                                                                         |
+| [N82-KOHLER032](https://fccid.io/N82-KOHLER032) / [-033](https://fccid.io/N82-KOHLER033) | **UART / RS485 Cloud Module** (rev) | 2019  | The 2019 revision: a Chinese Wi-Fi module (SRRC-ID'd, MXCHIP-class) + serial flash + RS-485 connector; a through-hole debug header row is visible. |
+| [N82-KOHLER029](https://fccid.io/N82-KOHLER029)                                          | **DTV Konnect Module** (K-97999)    | 2019  | The DTV+ cloud bridge. See below.                                                                                                                  |
 
 ## The Konnect module (K-97999) is a Linux-class computer
 
@@ -31,12 +31,12 @@ From the public internal photographs of N82-KOHLER029:
 The install sheet in the same filing matters just as much: it gates the
 Konnect module on a **minimum software matrix** —
 
-| Hardware | Minimum software |
-| --- | --- |
-| 99693-P-NA UI | **7.44** |
-| 99693-P-NA Eco UI | 8.11 |
-| 99695-NA Controller | 3.75 |
-| 99695-E-NA Eco Controller | 4.14 |
+| Hardware                  | Minimum software |
+| ------------------------- | ---------------- |
+| 99693-P-NA UI             | **7.44**         |
+| 99693-P-NA Eco UI         | 8.11             |
+| 99695-NA Controller       | 3.75             |
+| 99695-E-NA Eco Controller | 4.14             |
 
 — which is the document that lets us map DTV+ software lines to hardware
 generations (see [../docs/wall-interface.md](../docs/wall-interface.md)).

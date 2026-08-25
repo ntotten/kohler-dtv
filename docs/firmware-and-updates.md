@@ -5,13 +5,13 @@
 Every controller carries its full staged firmware set in `a:\images\`
 (enumerable via `files.cgi` / `files_available.cgi`):
 
-| File | Component | Size (0.0.3.89-era set) |
-| --- | --- | --- |
-| `dtvplus2_app_v*.*.*.*.S19` | Controller application | 4,715,750 B (`v0.0.3.89`, 9,214 lines) |
-| `ui_amulet_v*.*.*.*.S19` | Amulet (V1) touchscreen UI | 12,992,824 B (`v0.1.3.72`, 47,769 lines) |
-| `dtvplus2_uiapp_v*.*.*.*.pack.tar` | Linux (V2) touchscreen UI pack | 6,440,960 B (`v0.0.7.44`) |
-| `versions.txt` | Update manifest from the server | 171 B |
-| `temp.txt` | scratch | 16 B |
+| File                               | Component                       | Size (0.0.3.89-era set)                  |
+| ---------------------------------- | ------------------------------- | ---------------------------------------- |
+| `dtvplus2_app_v*.*.*.*.S19`        | Controller application          | 4,715,750 B (`v0.0.3.89`, 9,214 lines)   |
+| `ui_amulet_v*.*.*.*.S19`           | Amulet (V1) touchscreen UI      | 12,992,824 B (`v0.1.3.72`, 47,769 lines) |
+| `dtvplus2_uiapp_v*.*.*.*.pack.tar` | Linux (V2) touchscreen UI pack  | 6,440,960 B (`v0.0.7.44`)                |
+| `versions.txt`                     | Update manifest from the server | 171 B                                    |
+| `temp.txt`                         | scratch                         | 16 B                                     |
 
 ECO-variant units use `eco_dtvplus2_app_v*.S19` / `eco_ui_amulet_v*.S19`.
 
@@ -98,7 +98,7 @@ check fails silently. Consequences and mitigations are in
 - **No signature verification has been observed** — validation is the
   bootloader's CRC32 + address-range check. A truncated or corrupt file fails
   CRC and the unit will not boot (slow-blink LED). A crafted file that
-  *passes* CRC would run. Treat both endpoints as brick-class.
+  _passes_ CRC would run. Treat both endpoints as brick-class.
 - Recovery from a bad flash is the TFS recovery web UI; recovery from a dead
   NAND is chip-off reprogramming (upstream guide linked in
   [../reference/links.md](../reference/links.md)).

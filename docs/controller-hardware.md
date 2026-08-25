@@ -7,13 +7,13 @@ production unit where noted.
 
 ## Core
 
-| | |
-| --- | --- |
-| CPU | Freescale **MCF54416** ColdFire V4 (marking `MCF54416CMJ256`), ~250 MHz, single core, BGA |
-| Architecture | 32-bit CISC, Motorola 68K lineage, ISA_A+ with hardware divide and MAC |
-| Internal | 64 KB zero-wait-state SRAM; 256 KB internal flash (bootloader) |
-| External RAM | 16 MB SRAM over FlexBus — the application **runs from RAM**, loaded at addresses ≥ `0x40500000` |
-| NAND flash | Micron **MT29F2G16AABWP** (16-bit, chip ID `0x2CCA`) or **MT29F2G08** (8-bit, `0x2CDA`) — 2 Gbit / 256 MB, 2048+64 B pages, 128 KB blocks |
+|              |                                                                                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| CPU          | Freescale **MCF54416** ColdFire V4 (marking `MCF54416CMJ256`), ~250 MHz, single core, BGA                                                 |
+| Architecture | 32-bit CISC, Motorola 68K lineage, ISA_A+ with hardware divide and MAC                                                                    |
+| Internal     | 64 KB zero-wait-state SRAM; 256 KB internal flash (bootloader)                                                                            |
+| External RAM | 16 MB SRAM over FlexBus — the application **runs from RAM**, loaded at addresses ≥ `0x40500000`                                           |
+| NAND flash   | Micron **MT29F2G16AABWP** (16-bit, chip ID `0x2CCA`) or **MT29F2G08** (8-bit, `0x2CDA`) — 2 Gbit / 256 MB, 2048+64 B pages, 128 KB blocks |
 
 The MCF5441X integrates 8 UARTs, an Ethernet MAC, FlexBus, GPIO, timers and
 DMA — most of what a ten-port RS-485 controller needs on one die.
@@ -24,32 +24,32 @@ DMA — most of what a ten-port RS-485 controller needs on one die.
 
 ## NAND layout
 
-| Region | Blocks | Contents |
-| --- | --- | --- |
-| Reserved | 0–499 | Bootloader (primary + backup) around block 0; configuration/calibration/keys around block 50; spare thereafter |
-| Filesystem | 500–2047 | HCC SafeFAT — `/images` (firmware staging), `/backup`, config tables, logs |
+| Region     | Blocks   | Contents                                                                                                       |
+| ---------- | -------- | -------------------------------------------------------------------------------------------------------------- |
+| Reserved   | 0–499    | Bootloader (primary + backup) around block 0; configuration/calibration/keys around block 50; spare thereafter |
+| Filesystem | 500–2047 | HCC SafeFAT — `/images` (firmware staging), `/backup`, config tables, logs                                     |
 
 ## Buses and ports
 
-| Interface | Electrical | Notes |
-| --- | --- | --- |
-| DTV+ ports ×8 | RS-485 half-duplex, 9600 8N1 | MCU's own UARTs; GPIO-driven DE/RE per port; point-to-point per port (up to 2 devices); 2048 B TX/RX buffers |
-| Valve ports ×2 | RS-485 half-duplex, 9600 | External **TI TL16C752C** dual UART (64 B FIFOs), FlexBus-mapped at `0xC0000000` / `0xC0010000`; behind a semaphore with a **750 ms timeout** — long holds fail subsequent operations until released |
-| UI link | UART **115200** 8N1 | 150 ms RX timeout; DTV+ discovery first, then Amulet CRC |
-| Ethernet | On-chip FEC, 10/100, external PHY, RJ45 | The only network interface |
+| Interface      | Electrical                              | Notes                                                                                                                                                                                                |
+| -------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DTV+ ports ×8  | RS-485 half-duplex, 9600 8N1            | MCU's own UARTs; GPIO-driven DE/RE per port; point-to-point per port (up to 2 devices); 2048 B TX/RX buffers                                                                                         |
+| Valve ports ×2 | RS-485 half-duplex, 9600                | External **TI TL16C752C** dual UART (64 B FIFOs), FlexBus-mapped at `0xC0000000` / `0xC0010000`; behind a semaphore with a **750 ms timeout** — long holds fail subsequent operations until released |
+| UI link        | UART **115200** 8N1                     | 150 ms RX timeout; DTV+ discovery first, then Amulet CRC                                                                                                                                             |
+| Ethernet       | On-chip FEC, 10/100, external PHY, RJ45 | The only network interface                                                                                                                                                                           |
 
 RS-485 connector pinout (all ports): pin 1 = A+ (non-inverting), pin 2 = B−
 (inverting), pin 3 = signal ground.
 
 ## Software stack
 
-| | |
-| --- | --- |
-| RTOS | Freescale **MQX 3.8** (preemptive; message queues, semaphores, lightweight timers) |
-| TCP/IP | RTCS |
-| Filesystem | HCC SafeFlash + SafeFAT (dynamic wear levelling, per-page ECC, journalled metadata) |
-| Web server | MQX HTTP server (see [api-reference.md](api-reference.md) for behavior) |
-| Toolchain | CodeWarrior 10.2 / ColdFire C/C++ 10.2 / P&E Micro BDM; artifacts `.S19` / `.elf` / `.rbin` |
+|            |                                                                                             |
+| ---------- | ------------------------------------------------------------------------------------------- |
+| RTOS       | Freescale **MQX 3.8** (preemptive; message queues, semaphores, lightweight timers)          |
+| TCP/IP     | RTCS                                                                                        |
+| Filesystem | HCC SafeFlash + SafeFAT (dynamic wear levelling, per-page ECC, journalled metadata)         |
+| Web server | MQX HTTP server (see [api-reference.md](api-reference.md) for behavior)                     |
+| Toolchain  | CodeWarrior 10.2 / ColdFire C/C++ 10.2 / P&E Micro BDM; artifacts `.S19` / `.elf` / `.rbin` |
 
 MQX runs 15+ tasks; the notable ones: `MAIN_TASK` (priority 17);
 `SHOWER_TASK` / `STEAM_TASK` / `RAIN_PANEL_TASK` / `LIGHT_BRIDGE_TASK` /
@@ -71,13 +71,13 @@ device is attached.
 
 ## LED patterns (no network needed)
 
-| Pattern | Timing | Meaning |
-| --- | --- | --- |
-| Double blink | 200 ms on/off, 1 s off | General error — read `cerror_logs.cgi` |
-| Slow blink | 2 s on, 4 s off | Firmware failed CRC32; controller will not run it |
-| Very slow blink | 2 s on, 8 s off | NAND failure (critical) |
-| Solid | continuous | Normal / booting |
-| None | — | No power to the board |
+| Pattern         | Timing                 | Meaning                                           |
+| --------------- | ---------------------- | ------------------------------------------------- |
+| Double blink    | 200 ms on/off, 1 s off | General error — read `cerror_logs.cgi`            |
+| Slow blink      | 2 s on, 4 s off        | Firmware failed CRC32; controller will not run it |
+| Very slow blink | 2 s on, 8 s off        | NAND failure (critical)                           |
+| Solid           | continuous             | Normal / booting                                  |
+| None            | —                      | No power to the board                             |
 
 ## Factory debug access (important for repair)
 
@@ -85,13 +85,13 @@ The board photograph published upstream
 ([xagon0 repo, Images](https://github.com/xagon0/Kohler-DTV-Plus)) shows
 unpopulated factory debug footprints:
 
-| Marker | Footprint | Almost certainly |
-| --- | --- | --- |
-| **J201** | 2×13 (26-pin) | **ColdFire BDM** — the standard Freescale 26-pin debug layout. A P&E Micro Multilink/Cyclone (or TBLCF) here can halt the CPU and dump RAM/flash — the definitive firmware-extraction path. |
-| **J904** | 4-pin | **Serial console** (start at 115200 8N1). If the MQX shell or boot logging is enabled, this is interactive filesystem access with a $10 cable. |
-| **J903** | 2×8 | Adjacent debug/expansion header — uncharacterized |
-| **SW201** | pushbutton | Reset / boot-mode |
-| **SW101** | slide switch | Boot-mode / service selection — uncharacterized |
+| Marker    | Footprint     | Almost certainly                                                                                                                                                                            |
+| --------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **J201**  | 2×13 (26-pin) | **ColdFire BDM** — the standard Freescale 26-pin debug layout. A P&E Micro Multilink/Cyclone (or TBLCF) here can halt the CPU and dump RAM/flash — the definitive firmware-extraction path. |
+| **J904**  | 4-pin         | **Serial console** (start at 115200 8N1). If the MQX shell or boot logging is enabled, this is interactive filesystem access with a $10 cable.                                              |
+| **J903**  | 2×8           | Adjacent debug/expansion header — uncharacterized                                                                                                                                           |
+| **SW201** | pushbutton    | Reset / boot-mode                                                                                                                                                                           |
+| **SW101** | slide switch  | Boot-mode / service selection — uncharacterized                                                                                                                                             |
 
 There is also a coin-cell (RTC) and extensive labelled test points.
 [research/firmware-extraction.md](../research/firmware-extraction.md) uses

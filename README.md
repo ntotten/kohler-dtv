@@ -32,17 +32,17 @@ original analysis, and pointers to every known community resource.
 
 ## Start here
 
-| I want to… | Go to |
-| --- | --- |
-| **Control my shower from code** | [API reference](docs/api-reference.md) + [openapi.yaml](openapi.yaml); then the community integrations in [reference/links.md](reference/links.md) |
-| **Fix a misbehaving system** | [Errors & known issues](docs/errors-and-known-issues.md) |
-| **Understand the system** | [System architecture](docs/system-architecture.md) → [Protocols](docs/protocols.md) |
-| **Understand temperature safety** (e.g. before building my own controller) | [Temperature safety](docs/temperature-safety.md) |
-| **Repair or replace the controller hardware** | [Controller hardware](docs/controller-hardware.md) |
-| **Know what the wall interface actually is** | [Wall interface](docs/wall-interface.md) |
-| **Understand firmware, boot, and updates** | [Firmware & updates](docs/firmware-and-updates.md) |
-| **Get the firmware off my controller** | [research/firmware-extraction.md](research/firmware-extraction.md) |
-| **Assess the security posture** | [SECURITY-REPORT.md](SECURITY-REPORT.md) |
+| I want to…                                                                 | Go to                                                                                                                                              |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Control my shower from code**                                            | [API reference](docs/api-reference.md) + [openapi.yaml](openapi.yaml); then the community integrations in [reference/links.md](reference/links.md) |
+| **Fix a misbehaving system**                                               | [Errors & known issues](docs/errors-and-known-issues.md)                                                                                           |
+| **Understand the system**                                                  | [System architecture](docs/system-architecture.md) → [Protocols](docs/protocols.md)                                                                |
+| **Understand temperature safety** (e.g. before building my own controller) | [Temperature safety](docs/temperature-safety.md)                                                                                                   |
+| **Repair or replace the controller hardware**                              | [Controller hardware](docs/controller-hardware.md)                                                                                                 |
+| **Know what the wall interface actually is**                               | [Wall interface](docs/wall-interface.md)                                                                                                           |
+| **Understand firmware, boot, and updates**                                 | [Firmware & updates](docs/firmware-and-updates.md)                                                                                                 |
+| **Get the firmware off my controller**                                     | [research/firmware-extraction.md](research/firmware-extraction.md)                                                                                 |
+| **Assess the security posture**                                            | [SECURITY-REPORT.md](SECURITY-REPORT.md)                                                                                                           |
 
 ## What's here
 
@@ -73,7 +73,7 @@ reference/
 - **The valves protect themselves.** Temperature mixing, over-temperature
   trips, sensor/motor fault detection, and fail-closed behavior all live in
   the valve firmware — the controller only sends setpoints. This makes a
-  DIY replacement controller a *safe* project to attempt, if you reimplement
+  DIY replacement controller a _safe_ project to attempt, if you reimplement
   the short controller-side list in
   [docs/temperature-safety.md](docs/temperature-safety.md).
 - **The controller is a 2012-era embedded Linux-class stack without the
@@ -83,7 +83,7 @@ reference/
 - **Every controller carries its full firmware inventory on board** in
   `a:\images\` — controller app, both UI images, and the update manifest —
   enumerable over HTTP via `files.cgi`/`files_available.cgi`. The update
-  system can also reflash *valve* firmware.
+  system can also reflash _valve_ firmware.
 - **The update pipeline is plaintext FTP** from a Kohler server that has been
   decommissioned (NXDOMAIN) — no DTV+ can ever update again, and the flow is
   interceptable on a LAN you control. See

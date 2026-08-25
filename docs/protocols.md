@@ -41,11 +41,11 @@ SYNC1(0xAA) SYNC2(0x55) ADDRESS CONTROL DATA_LEN [DATA] CHECKSUM
 - **Master address depends on valve family** — get it wrong and the valve
   silently ignores you:
 
-  | Valve | Master address |
-  | --- | --- |
-  | DTV 6-port | `0x00` |
-  | Prompt 2-port, not networked | `0x00` |
-  | Prompt 2-port / 3-port, networked | `0x10` |
+  | Valve                             | Master address |
+  | --------------------------------- | -------------- |
+  | DTV 6-port                        | `0x00`         |
+  | Prompt 2-port, not networked      | `0x00`         |
+  | Prompt 2-port / 3-port, networked | `0x10`         |
 
 - Valve firmware type IDs reported at discovery: `0x06` DTV 6-port, `0x17`
   Prompt 2-port, `0x1E` Prompt 3-port, `0xFF` Prompt 3 with flow control.
@@ -81,19 +81,19 @@ shared-datatable model with CRC-16 framing.
 
 ## Temperature encodings — the genuine footgun
 
-| Consumer | Encoding |
-| --- | --- |
-| Valves | **Cx2** — Celsius × 2 |
+| Consumer        | Encoding                 |
+| --------------- | ------------------------ |
+| Valves          | **Cx2** — Celsius × 2    |
 | Steam generator | **Fx2** — Fahrenheit × 2 |
 
 Conversion across the boundary: `Fx2 = ((Cx2 × 9) / 5) + 64`.
 
-| Cx2 | °C | °F | Fx2 |
-| --- | --- | --- | --- |
-| 60 | 30.0 | 86.0 | 172 |
-| 80 | 40.0 | 104.0 | 208 |
-| 90 | 45.0 | 113.0 | 226 |
-| 98 | 49.0 | 120.2 | 240 |
+| Cx2 | °C   | °F    | Fx2 |
+| --- | ---- | ----- | --- |
+| 60  | 30.0 | 86.0  | 172 |
+| 80  | 40.0 | 104.0 | 208 |
+| 90  | 45.0 | 113.0 | 226 |
+| 98  | 49.0 | 120.2 | 240 |
 
 `MIN_SYS_VALVE_TEMP` = Cx2 60 (below it the valve raises Full Cold — it
 cannot reach the setpoint, usually because hot supply is missing).

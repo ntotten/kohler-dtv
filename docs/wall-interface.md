@@ -9,12 +9,12 @@ the whole shower by itself.
 Kohler shipped two hardware generations under almost the same name, and the
 version numbers are the only reliable way to tell them apart:
 
-| | **V1 "Amulet"** | **V2 (current, K-99693-P)** |
-| --- | --- | --- |
-| Processor | ColdFire MCF52252 (Amulet GUI platform) | Newer SoC platform (unidentified; upstream calls it "RFS-based") |
-| Software line | `0.1.x` / 3.7x — file `ui_amulet_v*.S19` | `0.0.7.xx` — file `dtvplus2_uiapp_v*.pack.tar` (the **Linux UI pack**) |
-| Graphics | basic | enhanced |
-| Update transport | S-record push | **chunked file transfer with MD5 verification** |
+|                  | **V1 "Amulet"**                          | **V2 (current, K-99693-P)**                                            |
+| ---------------- | ---------------------------------------- | ---------------------------------------------------------------------- |
+| Processor        | ColdFire MCF52252 (Amulet GUI platform)  | Newer SoC platform (unidentified; upstream calls it "RFS-based")       |
+| Software line    | `0.1.x` / 3.7x — file `ui_amulet_v*.S19` | `0.0.7.xx` — file `dtvplus2_uiapp_v*.pack.tar` (the **Linux UI pack**) |
+| Graphics         | basic                                    | enhanced                                                               |
+| Update transport | S-record push                            | **chunked file transfer with MD5 verification**                        |
 
 **Determination made easy:** Kohler's Konnect-module install sheet (a public
 FCC exhibit — see [../research/fcc-filings.md](../research/fcc-filings.md))
@@ -69,16 +69,16 @@ A failed MD5 discards the file and the transfer restarts from the beginning.
 - Start screen is configurable (home / user selection / quick start /
   settings); beep, interface name, and user lock are `save_variable.cgi`
   indices 28–31 and 97.
-- Error modals (require acknowledgement): *Water Too Hot* (valve outlet
-  overtemperature), *Steam Error*, *Valve Offline*, *Device Not Found*.
+- Error modals (require acknowledgement): _Water Too Hot_ (valve outlet
+  overtemperature), _Steam Error_, _Valve Offline_, _Device Not Found_.
 - Up to **three** interfaces per system; all share the datatable.
 - Rated to 140 °F / 60 °C ambient; never mount above a steamhead; ADA
   compliant when installed per spec; bracket is K-99694.
 
 ## Teardown caution (from a documented repair)
 
-The factory installation silicone-seals the housing to the wall *including
-the blue seal plug*. Pulling the panel off the wall can leave the plug
+The factory installation silicone-seals the housing to the wall _including
+the blue seal plug_. Pulling the panel off the wall can leave the plug
 attached to the wall and **drag the internal wire-to-board connector out of
 its socket** — presenting as a dead interface (`num_interface = 0`). The
 controller logs it as a `DETACH_EVENT` (code 100) naming the UI device byte.

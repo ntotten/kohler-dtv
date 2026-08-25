@@ -8,21 +8,21 @@ The answer is good news: almost everything that matters is in the valve.
 
 The valve is not a dumb mixer. Its own firmware owns:
 
-| Layer | Mechanism |
-| --- | --- |
-| **The mixing loop itself** | Proportional control against the valve's own thermistor. The controller sends a setpoint and reads back the result — **there is no PID loop in the controller**. |
-| **A hard operating envelope** | Setpoints outside **30–49 °C (86–120.2 °F)** are rejected (`RANGE_ERROR`). `MAX_WATER_TEMP` = Cx2 98 (49 °C) is the hardware ceiling. |
-| **Over-temperature trips** | `OVERTEMP_OUTLET` (delivered water too hot → shutdown), `OVERTEMP_CONTROL` (valve board overheat), plus inlet-too-hot / inlet-too-cold trips. |
-| **Component fault detection** | Thermistor open/short (A2D), motor stuck / homing failure, welded-relay detection. Each trips and shuts down. |
-| **Fail-closed behavior** | Comms loss times out and closes the valve (Prompt 3: 30-minute runtime timer); power loss closes the solenoids. The failure direction is always OFF. |
+| Layer                         | Mechanism                                                                                                                                                        |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **The mixing loop itself**    | Proportional control against the valve's own thermistor. The controller sends a setpoint and reads back the result — **there is no PID loop in the controller**. |
+| **A hard operating envelope** | Setpoints outside **30–49 °C (86–120.2 °F)** are rejected (`RANGE_ERROR`). `MAX_WATER_TEMP` = Cx2 98 (49 °C) is the hardware ceiling.                            |
+| **Over-temperature trips**    | `OVERTEMP_OUTLET` (delivered water too hot → shutdown), `OVERTEMP_CONTROL` (valve board overheat), plus inlet-too-hot / inlet-too-cold trips.                    |
+| **Component fault detection** | Thermistor open/short (A2D), motor stuck / homing failure, welded-relay detection. Each trips and shuts down.                                                    |
+| **Fail-closed behavior**      | Comms loss times out and closes the valve (Prompt 3: 30-minute runtime timer); power loss closes the solenoids. The failure direction is always OFF.             |
 
 ## Controller-side (what the stock controller adds)
 
 These are conveniences and policies, not interlocks:
 
 1. **The configured `max_temp`** (factory 113 °F) — a config clamp on what
-   setpoint may be sent. It is an *installer setting, not a safety
-   guarantee*, and it is above the 109 °F / 43 °C scald threshold. The
+   setpoint may be sent. It is an _installer setting, not a safety
+   guarantee_, and it is above the 109 °F / 43 °C scald threshold. The
    temperature it reports is the valve's own thermistor — not an independent
    measurement.
 2. **Fault monitoring and display** — surfacing valve trips to the user.
@@ -52,7 +52,7 @@ If you drive these valves yourself:
 ## What no software can fix
 
 - **Welded relay (error 35)** — a physically welded contact means an outlet
-  cannot be turned off by *any* controller. That is a replace-the-valve
+  cannot be turned off by _any_ controller. That is a replace-the-valve
   hardware fault, and it exists with the stock system too.
 - **Listing.** The valve assembly's UL/CSA listing presumably covers it as
   shipped, driven by the stock controller. A DIY master operating within the
@@ -64,6 +64,6 @@ If you drive these valves yourself:
 
 The controller is the fragile part of this system (its failure modes are in
 [errors-and-known-issues.md](errors-and-known-issues.md)), and it is the part
-Kohler no longer supports. The valves are comparatively robust *and* own
+Kohler no longer supports. The valves are comparatively robust _and_ own
 their own safety. A system whose controller died has not lost its protection
 — it has lost its scheduler, its UI, and its network API.

@@ -59,11 +59,9 @@ Full list and analysis in [../research/fcc-filings.md](../research/fcc-filings.m
 - [N82-KOHLER010](https://fccid.io/N82-KOHLER010) — DTV+ Amplifier
   (K-99696), 2014.
 - [N82-KOHLER021](https://fccid.io/N82-KOHLER021) /
-  [N82-KOHLER022](https://fccid.io/N82-KOHLER022) — UART/RS485 Cloud Modules,
-  2017.
+  [N82-KOHLER022](https://fccid.io/N82-KOHLER022) — UART/RS485 Cloud Modules, 2017.
 - [N82-KOHLER032](https://fccid.io/N82-KOHLER032) /
-  [N82-KOHLER033](https://fccid.io/N82-KOHLER033) — UART/RS485 Cloud Modules,
-  2019.
+  [N82-KOHLER033](https://fccid.io/N82-KOHLER033) — UART/RS485 Cloud Modules, 2019.
 - [N82-KOHLER029](https://fccid.io/N82-KOHLER029) — DTV Konnect Module
   (K-97999), 2019 — internal photos + the install sheet with the software
   version matrix.
