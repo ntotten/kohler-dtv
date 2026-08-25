@@ -1,0 +1,32 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright 2026 the kohler-dtv contributors.
+
+All original content in this repository — the text of README.md, SECURITY-
+REPORT.md, docs/, research/, and reference/ — is licensed under the Creative
+Commons Attribution 4.0 International License. To view a copy of this
+license, visit:
+
+    https://creativecommons.org/licenses/by/4.0/
+
+or send a letter to Creative Commons, PO Box 1866, Mountain View,
+CA 94042, USA.
+
+You are free to share and adapt the original content for any purpose, even
+commercially, provided you give appropriate credit, provide a link to the
+license, and indicate if changes were made.
+
+---
+
+Scope notes:
+
+- `openapi.yaml` remains under whatever license its original author applied
+  (it predates this license file; treat it as part of the same sharing
+  intent).
+- Nothing in this repository grants any rights to third-party material that
+  is merely *linked* (upstream GitHub projects, Kohler's product documents,
+  FCC exhibits, patents, Freescale/NXP source code). Those remain under their
+  own licenses and ownership. This repository contains no copies of them.
+- Kohler, DTV+, and other marks are trademarks of Kohler Co. This is an
+  independent community project and is not affiliated with or endorsed by
+  Kohler Co.
